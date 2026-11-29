@@ -17,17 +17,17 @@
         <section class="damian-order-hero">
             <div class="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
                 <div class="min-w-0">
-                    <span class="text-sm font-semibold text-[#22a15e]">{{ TablaSolicitudesInvestiga::etiquetaEstado($solicitud->estado) }}</span>
-                    <h2 class="mt-2 text-2xl font-bold tracking-[-.035em] text-[#152036] dark:text-[#f3f3f3]">{{ $solicitud->titulo }}</h2>
-                    <p class="mt-2 max-w-3xl text-sm leading-6 text-[#65738a] dark:text-[#a5aebd]">{{ $solicitud->problema_necesidad }}</p>
+                    <span class="text-sm font-semibold text-[#178a4c]">{{ TablaSolicitudesInvestiga::etiquetaEstado($solicitud->estado) }}</span>
+                    <h2 class="mt-2 text-2xl font-bold tracking-[-.035em] text-[#111827] dark:text-[#f3f3f3]">{{ $solicitud->titulo }}</h2>
+                    <p class="mt-2 max-w-3xl text-sm leading-6 text-[#6b7280] dark:text-[#a5aebd]">{{ $solicitud->problema_necesidad }}</p>
                 </div>
                 <div class="w-full max-w-sm">
                     <div class="flex items-center justify-between text-sm">
-                        <span class="font-semibold text-[#152036] dark:text-[#f3f3f3]">Avance del proyecto</span>
-                        <strong class="text-[#22a15e]">{{ $solicitud->avance }}%</strong>
+                        <span class="font-semibold text-[#111827] dark:text-[#f3f3f3]">Avance del proyecto</span>
+                        <strong class="text-[#178a4c]">{{ $solicitud->avance }}%</strong>
                     </div>
-                    <div class="mt-2 h-2.5 overflow-hidden rounded-full bg-[#eaeceb] dark:bg-[#152036]">
-                        <div class="h-full rounded-full bg-gradient-to-r from-[#1bb1e3] to-[#22a15e]" style="width: {{ $solicitud->avance }}%"></div>
+                    <div class="mt-2 h-2.5 overflow-hidden rounded-full bg-[#eaeceb] dark:bg-[#111827]">
+                        <div class="h-full rounded-full bg-gradient-to-r from-[#0e8f8a] to-[#178a4c]" style="width: {{ $solicitud->avance }}%"></div>
                     </div>
                 </div>
             </div>
@@ -46,18 +46,18 @@
 
             <div class="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-5">
                 @foreach ($etapas as $etapa)
-                    <article class="flex min-h-52 flex-col rounded-2xl border p-5 transition {{ $etapa['completa'] ? 'border-[#22a15e]/30 bg-[#22a15e]/5 dark:bg-[#22a15e]/10' : 'border-[#1bb1e3]/15 bg-white dark:border-white/10 dark:bg-[#182b49]' }}">
+                    <article class="flex min-h-52 flex-col rounded-2xl border p-5 transition {{ $etapa['completa'] ? 'border-[#178a4c]/30 bg-[#178a4c]/5 dark:bg-[#178a4c]/10' : 'border-[#0e8f8a]/15 bg-white dark:border-white/10 dark:bg-[#182b49]' }}">
                         <div class="flex items-center justify-between">
-                            <span class="text-xs font-bold tracking-[.12em] text-[#1bb1e3]">{{ $etapa['numero'] }}</span>
-                            <span class="flex h-9 w-9 items-center justify-center rounded-xl {{ $etapa['completa'] ? 'bg-[#22a15e]/15 text-[#22a15e]' : 'bg-[#1bb1e3]/10 text-[#1bb1e3]' }}">
+                            <span class="text-xs font-bold tracking-[.12em] text-[#0e8f8a]">{{ $etapa['numero'] }}</span>
+                            <span class="flex h-9 w-9 items-center justify-center rounded-xl {{ $etapa['completa'] ? 'bg-[#178a4c]/15 text-[#178a4c]' : 'bg-[#0e8f8a]/10 text-[#0e8f8a]' }}">
                                 <x-filament::icon :icon="$etapa['completa'] ? 'heroicon-o-check' : $etapa['icono']" class="h-5 w-5" />
                             </span>
                         </div>
-                        <h4 class="mt-5 text-base font-bold text-[#152036] dark:text-[#f3f3f3]">{{ $etapa['nombre'] }}</h4>
-                        <p class="mt-2 flex-1 text-sm leading-5 text-[#65738a] dark:text-[#a5aebd]">{{ $etapa['descripcion'] }}</p>
-                        <div class="mt-4 border-t border-[#1bb1e3]/10 pt-3 text-xs font-semibold text-[#65738a] dark:border-white/10 dark:text-[#99a5b5]">{{ $etapa['resumen'] }}</div>
+                        <h4 class="mt-5 text-base font-bold text-[#111827] dark:text-[#f3f3f3]">{{ $etapa['nombre'] }}</h4>
+                        <p class="mt-2 flex-1 text-sm leading-5 text-[#6b7280] dark:text-[#a5aebd]">{{ $etapa['descripcion'] }}</p>
+                        <div class="mt-4 border-t border-[#0e8f8a]/10 pt-3 text-xs font-semibold text-[#6b7280] dark:border-white/10 dark:text-[#99a5b5]">{{ $etapa['resumen'] }}</div>
                         @if (isset($carpetas[$etapa['clave']]))
-                            <a href="https://drive.google.com/drive/folders/{{ $carpetas[$etapa['clave']] }}" target="_blank" rel="noopener" class="mt-3 inline-flex items-center gap-1 text-xs font-bold text-[#1bb1e3]">
+                            <a href="https://drive.google.com/drive/folders/{{ $carpetas[$etapa['clave']] }}" target="_blank" rel="noopener" class="mt-3 inline-flex items-center gap-1 text-xs font-bold text-[#0e8f8a]">
                                 Ver carpeta <x-filament::icon icon="heroicon-o-arrow-top-right-on-square" class="h-3.5 w-3.5" />
                             </a>
                         @endif
@@ -101,12 +101,12 @@
             <div class="damian-order-section__heading"><div><h3>Historial de trazabilidad</h3><p>Los cambios de estado se registran automáticamente.</p></div></div>
             <div class="mt-5 space-y-3">
                 @foreach ($solicitud->historialEstados->sortByDesc('created_at') as $evento)
-                    <div class="flex items-center justify-between gap-4 rounded-xl border border-[#1bb1e3]/10 px-4 py-3 dark:border-white/10">
+                    <div class="flex items-center justify-between gap-4 rounded-xl border border-[#0e8f8a]/10 px-4 py-3 dark:border-white/10">
                         <div>
-                            <strong class="text-sm text-[#152036] dark:text-[#f3f3f3]">{{ TablaSolicitudesInvestiga::etiquetaEstado($evento->estado_nuevo) }}</strong>
-                            <p class="mt-1 text-xs text-[#65738a] dark:text-[#99a5b5]">{{ $evento->nota ?? 'Estado actualizado' }} · {{ $evento->autor?->name ?? 'Sistema' }}</p>
+                            <strong class="text-sm text-[#111827] dark:text-[#f3f3f3]">{{ TablaSolicitudesInvestiga::etiquetaEstado($evento->estado_nuevo) }}</strong>
+                            <p class="mt-1 text-xs text-[#6b7280] dark:text-[#99a5b5]">{{ $evento->nota ?? 'Estado actualizado' }} · {{ $evento->autor?->name ?? 'Sistema' }}</p>
                         </div>
-                        <time class="text-xs text-[#65738a] dark:text-[#99a5b5]">{{ $evento->created_at?->format('d/m/Y H:i') }}</time>
+                        <time class="text-xs text-[#6b7280] dark:text-[#99a5b5]">{{ $evento->created_at?->format('d/m/Y H:i') }}</time>
                     </div>
                 @endforeach
             </div>

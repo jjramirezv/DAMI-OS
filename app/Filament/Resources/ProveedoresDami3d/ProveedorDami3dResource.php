@@ -19,7 +19,7 @@ use Illuminate\Database\Eloquent\Model;
 class ProveedorDami3dResource extends Resource
 {
     protected static ?string $model = ProveedorDami3d::class;
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedBuildingStorefront;
+    protected static string|BackedEnum|null $navigationIcon = null;
     protected static ?string $navigationLabel = 'Proveedores';
     protected static ?string $modelLabel = 'proveedor';
     protected static ?string $pluralModelLabel = 'Proveedores de DAMI 3D';

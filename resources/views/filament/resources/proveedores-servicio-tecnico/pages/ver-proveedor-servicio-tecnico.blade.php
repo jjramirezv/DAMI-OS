@@ -13,8 +13,8 @@
                 <div class="min-w-0">
                     <div class="flex flex-wrap items-center gap-2">
                         <span class="damian-status">{{ $estado }}</span>
-                        @if($proveedor->principal)<span class="damian-status text-[#22a15e]">Proveedor principal</span>@endif
-                        <span class="text-xs font-semibold uppercase tracking-[.08em] text-[#65738a] dark:text-[#99a5b5]">{{ $proveedor->codigo }}</span>
+                        @if($proveedor->principal)<span class="damian-status text-[#178a4c]">Proveedor principal</span>@endif
+                        <span class="text-xs font-semibold uppercase tracking-[.08em] text-[#6b7280] dark:text-[#99a5b5]">{{ $proveedor->codigo }}</span>
                     </div>
                     <h2>{{ $proveedor->nombre_comercial ?: $proveedor->razon_social }}</h2>
                     <p>{{ $proveedor->razon_social }} · {{ strtoupper($proveedor->tipo_documento ?: 'Documento') }} {{ $proveedor->numero_documento ?: 'no registrado' }}</p>

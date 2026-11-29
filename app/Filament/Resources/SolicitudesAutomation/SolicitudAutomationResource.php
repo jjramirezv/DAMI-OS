@@ -20,7 +20,7 @@ class SolicitudAutomationResource extends Resource
 {
     protected static ?string $model = SolicitudAutomation::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedCpuChip;
+    protected static string|BackedEnum|null $navigationIcon = null;
 
     protected static ?string $navigationLabel = 'Solicitudes y proyectos';
 
@@ -30,7 +30,7 @@ class SolicitudAutomationResource extends Resource
 
     protected static ?string $slug = 'automation/solicitudes';
 
-    protected static string|\UnitEnum|null $navigationGroup = 'DAMIAN AUTOMATION';
+    protected static string|\UnitEnum|null $navigationGroup = 'Automation';
 
     protected static ?int $navigationSort = 1;
 

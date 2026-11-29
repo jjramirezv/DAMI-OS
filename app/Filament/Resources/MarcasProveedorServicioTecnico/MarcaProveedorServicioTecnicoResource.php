@@ -20,11 +20,11 @@ use Illuminate\Database\Eloquent\Model;
 class MarcaProveedorServicioTecnicoResource extends Resource
 {
     protected static ?string $model = MarcaProveedorServicioTecnico::class;
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedBookmark;
+    protected static string|BackedEnum|null $navigationIcon = null;
     protected static ?string $navigationLabel = 'Marcas de proveedores';
     protected static ?string $modelLabel = 'marca';
     protected static ?string $pluralModelLabel = 'Marcas de proveedores técnicos';
-    protected static string|\UnitEnum|null $navigationGroup = 'SERVICIO TÉCNICO';
+    protected static string|\UnitEnum|null $navigationGroup = 'Servicio técnico';
     protected static ?int $navigationSort = 4;
     protected static ?string $slug = 'servicio-tecnico/proveedores/marcas';
 

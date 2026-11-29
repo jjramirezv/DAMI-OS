@@ -19,12 +19,12 @@ use Illuminate\Database\Eloquent\Model;
 class OrdenServicioTecnicoResource extends Resource
 {
     protected static ?string $model = OrdenServicioTecnico::class;
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedWrenchScrewdriver;
+    protected static string|BackedEnum|null $navigationIcon = null;
     protected static ?string $navigationLabel = 'Órdenes de servicio';
     protected static ?string $modelLabel = 'orden de servicio';
     protected static ?string $pluralModelLabel = 'Órdenes de servicio';
     protected static ?string $slug = 'servicio-tecnico/ordenes';
-    protected static string|\UnitEnum|null $navigationGroup = 'SERVICIO TÉCNICO';
+    protected static string|\UnitEnum|null $navigationGroup = 'Servicio técnico';
     protected static ?int $navigationSort = 1;
     protected static ?string $recordTitleAttribute = 'codigo';
 

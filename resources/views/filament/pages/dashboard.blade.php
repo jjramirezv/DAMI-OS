@@ -7,11 +7,11 @@
         @elseif ($isInvestigaSupervisor)
             <section class="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
                 <div>
-                    <h1 class="text-3xl font-semibold tracking-[-.04em] text-[#152036] dark:text-[#f3f3f3]">
+                    <h1 class="text-3xl font-semibold tracking-[-.04em] text-[#111827] dark:text-[#f3f3f3]">
                         InvestigaLab
                     </h1>
-                    <p class="mt-2 text-base text-[#65738a] dark:text-[#99a5b5]">
-                        Hola, <strong class="font-semibold text-[#168fdd] dark:text-[#31bae4]">{{ auth()->user()->name }}</strong>.
+                    <p class="mt-2 text-base text-[#6b7280] dark:text-[#99a5b5]">
+                        Hola, <strong class="font-semibold text-[#0e8f8a] dark:text-[#31bae4]">{{ auth()->user()->name }}</strong>.
                         Revisa las iniciativas del área sin perder de vista lo próximo.
                     </p>
                 </div>
@@ -27,9 +27,9 @@
                     <article class="damian-supervisor-stat">
                         <span @class([
                             'damian-supervisor-stat__icon',
-                            'text-[#1bb1e3] bg-[#1bb1e3]/10' => $indicador['tone'] === 'blue',
+                            'text-[#0e8f8a] bg-[#0e8f8a]/10' => $indicador['tone'] === 'blue',
                             'text-[#1a4e5c] bg-[#1a4e5c]/10 dark:text-[#31bae4]' => $indicador['tone'] === 'teal',
-                            'text-[#22a15e] bg-[#22a15e]/10' => $indicador['tone'] === 'green',
+                            'text-[#178a4c] bg-[#178a4c]/10' => $indicador['tone'] === 'green',
                         ])>
                             <x-filament::icon :icon="$indicador['icon']" class="size-6" />
                         </span>
@@ -51,10 +51,10 @@
 
                     @if ($solicitudesRecientes->isEmpty())
                         <div class="damian-empty">
-                            <x-filament::icon icon="heroicon-o-light-bulb" class="size-8 text-[#1bb1e3]" />
+                            <x-filament::icon icon="heroicon-o-light-bulb" class="size-8 text-[#0e8f8a]" />
                             <div>
                                 <p class="font-semibold">Aún no hay ideas registradas</p>
-                                <p class="mt-1 text-sm text-[#65738a] dark:text-[#99a5b5]">La primera solicitud aparecerá aquí.</p>
+                                <p class="mt-1 text-sm text-[#6b7280] dark:text-[#99a5b5]">La primera solicitud aparecerá aquí.</p>
                             </div>
                         </div>
                     @else
@@ -115,8 +115,8 @@
         @elseif ($isSupervisor)
             <section class="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
                 <div>
-                    <p class="text-base text-[#65738a] dark:text-[#99a5b5]">
-                        Hola, <strong class="font-semibold text-[#168fdd] dark:text-[#31bae4]">{{ auth()->user()->name }}</strong>. Este es el trabajo activo del área.
+                    <p class="text-base text-[#6b7280] dark:text-[#99a5b5]">
+                        Hola, <strong class="font-semibold text-[#0e8f8a] dark:text-[#31bae4]">{{ auth()->user()->name }}</strong>. Este es el trabajo activo del área.
                     </p>
                 </div>
 
@@ -135,9 +135,9 @@
                             default => 'heroicon-o-check',
                         };
                         $stageColor = match ($stage['label']) {
-                            'Pendientes' => 'text-[#1bb1e3] bg-[#1bb1e3]/10',
-                            'En proceso' => 'text-[#31bae4] bg-[#1bb1e3]/10',
-                            default => 'text-[#22a15e] bg-[#22a15e]/10',
+                            'Pendientes' => 'text-[#0e8f8a] bg-[#0e8f8a]/10',
+                            'En proceso' => 'text-[#31bae4] bg-[#0e8f8a]/10',
+                            default => 'text-[#178a4c] bg-[#178a4c]/10',
                         };
                     @endphp
                     <article class="damian-supervisor-stat">
@@ -162,10 +162,10 @@
 
                     @if ($recentOrders->isEmpty())
                         <div class="damian-empty">
-                            <x-filament::icon icon="heroicon-o-check-circle" class="size-8 text-[#22a15e]" />
+                            <x-filament::icon icon="heroicon-o-check-circle" class="size-8 text-[#178a4c]" />
                             <div>
                                 <p class="font-semibold">No hay pedidos por atender</p>
-                                <p class="mt-1 text-sm text-[#65738a] dark:text-[#99a5b5]">Los pedidos activos aparecerán aquí.</p>
+                                <p class="mt-1 text-sm text-[#6b7280] dark:text-[#99a5b5]">Los pedidos activos aparecerán aquí.</p>
                             </div>
                         </div>
                     @else
@@ -258,18 +258,18 @@
                             </span>
                         </article>
                     @empty
-                        <p class="text-sm text-[#65738a] dark:text-[#99a5b5]">No hay impresoras registradas.</p>
+                        <p class="text-sm text-[#6b7280] dark:text-[#99a5b5]">No hay impresoras registradas.</p>
                     @endforelse
                 </div>
             </section>
         @else
         <section class="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
             <div>
-                <p class="text-[.92rem] font-semibold text-[#22a15e]">Vista general</p>
-                <h1 class="mt-1 text-3xl font-semibold tracking-[-.04em] text-[#152036] dark:text-[#f3f3f3]">
+                <p class="text-[.92rem] font-semibold text-[#178a4c]">Vista general</p>
+                <h1 class="mt-1 text-3xl font-semibold tracking-[-.04em] text-[#111827] dark:text-[#f3f3f3]">
                     Hola, {{ auth()->user()->name }}
                 </h1>
-                <p class="mt-2 max-w-2xl text-[.94rem] leading-6 text-[#65738a] dark:text-[#99a5b5]">
+                <p class="mt-2 max-w-2xl text-[.94rem] leading-6 text-[#6b7280] dark:text-[#99a5b5]">
                     Vista consolidada de DAMI 3D, InvestigaLab, Damian Automation y Servicio Técnico.
                 </p>
             </div>
@@ -287,10 +287,10 @@
         </section>
 
         <section class="damian-area-overview grid gap-5 xl:grid-cols-2" aria-label="Resumen por áreas">
-            <article class="damian-panel border-t-2 border-t-[#1bb1e3]">
+            <article class="damian-panel border-t-2 border-t-[#0e8f8a]">
                 <div class="damian-panel__header">
                     <div class="flex items-center gap-3">
-                        <span class="grid size-11 shrink-0 place-items-center rounded-xl bg-[#1bb1e3]/10 text-[#1bb1e3]">
+                        <span class="grid size-11 shrink-0 place-items-center rounded-xl bg-[#0e8f8a]/10 text-[#0e8f8a]">
                             <x-filament::icon icon="heroicon-o-cube" class="size-6" />
                         </span>
                         <div>
@@ -303,13 +303,13 @@
 
                 <div class="grid gap-3 sm:grid-cols-2">
                     <article class="damian-supervisor-stat">
-                        <span class="damian-supervisor-stat__icon bg-[#1bb1e3]/10 text-[#168fdd] dark:text-[#31bae4]">
+                        <span class="damian-supervisor-stat__icon bg-[#0e8f8a]/10 text-[#0e8f8a] dark:text-[#31bae4]">
                             <x-filament::icon icon="heroicon-o-clipboard-document-list" class="size-6" />
                         </span>
                         <div><p>Pedidos activos</p><strong>{{ $activeOrders }}</strong><span>Pendientes o en atención</span></div>
                     </article>
                     <article class="damian-supervisor-stat">
-                        <span class="damian-supervisor-stat__icon bg-[#22a15e]/10 text-[#22a15e]">
+                        <span class="damian-supervisor-stat__icon bg-[#178a4c]/10 text-[#178a4c]">
                             <x-filament::icon icon="heroicon-o-chart-bar-square" class="size-6" />
                         </span>
                         <div><p>Avance general</p><strong>{{ $completionRate }}%</strong><span>Pedidos completados</span></div>
@@ -329,10 +329,10 @@
                 </div>
             </article>
 
-            <article class="damian-panel border-t-2 border-t-[#22a15e]">
+            <article class="damian-panel border-t-2 border-t-[#178a4c]">
                 <div class="damian-panel__header">
                     <div class="flex items-center gap-3">
-                        <span class="grid size-11 shrink-0 place-items-center rounded-xl bg-[#22a15e]/10 text-[#22a15e]">
+                        <span class="grid size-11 shrink-0 place-items-center rounded-xl bg-[#178a4c]/10 text-[#178a4c]">
                             <x-filament::icon icon="heroicon-o-beaker" class="size-6" />
                         </span>
                         <div>
@@ -345,7 +345,7 @@
 
                 <div class="grid gap-3 sm:grid-cols-2">
                     <article class="damian-supervisor-stat">
-                        <span class="damian-supervisor-stat__icon bg-[#1bb1e3]/10 text-[#1bb1e3]">
+                        <span class="damian-supervisor-stat__icon bg-[#0e8f8a]/10 text-[#0e8f8a]">
                             <x-filament::icon icon="heroicon-o-light-bulb" class="size-6" />
                         </span>
                         <div><p>Ideas</p><strong>{{ $investiga['ideas'] }}</strong><span>Registradas</span></div>
@@ -357,7 +357,7 @@
                         <div><p>Evaluación</p><strong>{{ $investiga['evaluacion'] }}</strong><span>En revisión</span></div>
                     </article>
                     <article class="damian-supervisor-stat">
-                        <span class="damian-supervisor-stat__icon bg-[#22a15e]/10 text-[#22a15e]">
+                        <span class="damian-supervisor-stat__icon bg-[#178a4c]/10 text-[#178a4c]">
                             <x-filament::icon icon="heroicon-o-beaker" class="size-6" />
                         </span>
                         <div><p>Proyectos activos</p><strong>{{ $investiga['activos'] }}</strong><span>En desarrollo</span></div>
@@ -387,7 +387,7 @@
 
                 <div class="grid gap-3 sm:grid-cols-2">
                     <article class="damian-supervisor-stat">
-                        <span class="damian-supervisor-stat__icon bg-[#1bb1e3]/10 text-[#1bb1e3]">
+                        <span class="damian-supervisor-stat__icon bg-[#0e8f8a]/10 text-[#0e8f8a]">
                             <x-filament::icon icon="heroicon-o-inbox-arrow-down" class="size-6" />
                         </span>
                         <div><p>Solicitudes</p><strong>{{ $automation['solicitudes'] }}</strong><span>Por evaluar</span></div>
@@ -399,7 +399,7 @@
                         <div><p>Cotizaciones</p><strong>{{ $automation['cotizaciones'] }}</strong><span>En decisión</span></div>
                     </article>
                     <article class="damian-supervisor-stat">
-                        <span class="damian-supervisor-stat__icon bg-[#22a15e]/10 text-[#22a15e]">
+                        <span class="damian-supervisor-stat__icon bg-[#178a4c]/10 text-[#178a4c]">
                             <x-filament::icon icon="heroicon-o-wrench-screwdriver" class="size-6" />
                         </span>
                         <div><p>Proyectos activos</p><strong>{{ $automation['activos'] }}</strong><span>En desarrollo</span></div>
@@ -416,7 +416,7 @@
             <article class="damian-panel border-t-2 border-t-[#3caa83]">
                 <div class="damian-panel__header">
                     <div class="flex items-center gap-3">
-                        <span class="grid size-11 shrink-0 place-items-center rounded-xl bg-[#3caa83]/10 text-[#22a15e]">
+                        <span class="grid size-11 shrink-0 place-items-center rounded-xl bg-[#3caa83]/10 text-[#178a4c]">
                             <x-filament::icon icon="heroicon-o-wrench-screwdriver" class="size-6" />
                         </span>
                         <div>
@@ -428,7 +428,7 @@
                 </div>
                 <div class="grid gap-3 sm:grid-cols-2">
                     <article class="damian-supervisor-stat">
-                        <span class="damian-supervisor-stat__icon bg-[#1bb1e3]/10 text-[#1bb1e3]"><x-filament::icon icon="heroicon-o-magnifying-glass" class="size-6" /></span>
+                        <span class="damian-supervisor-stat__icon bg-[#0e8f8a]/10 text-[#0e8f8a]"><x-filament::icon icon="heroicon-o-magnifying-glass" class="size-6" /></span>
                         <div><p>Por diagnosticar</p><strong>{{ $servicioTecnico['porDiagnosticar'] }}</strong><span>Ingresados o en revisión</span></div>
                     </article>
                     <article class="damian-supervisor-stat">
@@ -436,7 +436,7 @@
                         <div><p>En reparación</p><strong>{{ $servicioTecnico['enReparacion'] }}</strong><span>Trabajo técnico activo</span></div>
                     </article>
                     <article class="damian-supervisor-stat">
-                        <span class="damian-supervisor-stat__icon bg-[#22a15e]/10 text-[#22a15e]"><x-filament::icon icon="heroicon-o-check-circle" class="size-6" /></span>
+                        <span class="damian-supervisor-stat__icon bg-[#178a4c]/10 text-[#178a4c]"><x-filament::icon icon="heroicon-o-check-circle" class="size-6" /></span>
                         <div><p>Listos</p><strong>{{ $servicioTecnico['listos'] }}</strong><span>Para entregar</span></div>
                     </article>
                     <article class="damian-supervisor-stat">
@@ -449,10 +449,10 @@
 
         <div class="flex items-end justify-between gap-4">
             <div>
-                <h2 class="text-xl font-semibold tracking-[-.025em] text-[#152036] dark:text-[#f3f3f3]">
+                <h2 class="text-xl font-semibold tracking-[-.025em] text-[#111827] dark:text-[#f3f3f3]">
                     Seguimiento DAMI 3D
                 </h2>
-                <p class="mt-1 text-sm text-[#65738a] dark:text-[#99a5b5]">
+                <p class="mt-1 text-sm text-[#6b7280] dark:text-[#99a5b5]">
                     Pedidos, alertas y disponibilidad operativa del área.
                 </p>
             </div>
@@ -483,10 +483,10 @@
 
                 @if ($recentOrders->isEmpty())
                     <div class="damian-empty">
-                        <x-filament::icon icon="heroicon-o-cube-transparent" class="size-8 text-[#1bb1e3]" />
+                        <x-filament::icon icon="heroicon-o-cube-transparent" class="size-8 text-[#0e8f8a]" />
                         <div>
                             <p class="font-semibold">{{ filled($this->orderSearch) ? 'No encontramos coincidencias' : 'Aún no hay pedidos activos' }}</p>
-                            <p class="mt-1 text-sm text-[#65738a] dark:text-[#99a5b5]">
+                            <p class="mt-1 text-sm text-[#6b7280] dark:text-[#99a5b5]">
                                 {{ filled($this->orderSearch) ? 'Prueba con otro cliente o palabra de la descripción.' : 'El resumen aparecerá cuando exista un pedido por atender.' }}
                             </p>
                         </div>
@@ -506,7 +506,7 @@
                             <tbody>
                                 @foreach ($recentOrders as $order)
                                     <tr>
-                                        <td class="font-semibold text-[#168fdd] dark:text-[#31bae4]">{{ $order->order_number }}</td>
+                                        <td class="font-semibold text-[#0e8f8a] dark:text-[#31bae4]">{{ $order->order_number }}</td>
                                         <td>{{ $order->client_name }}</td>
                                         <td class="max-w-64">
                                             <span class="line-clamp-2">{{ $order->description }}</span>
@@ -539,8 +539,8 @@
                         <article>
                             <span @class([
                                 'size-2.5 shrink-0 rounded-full',
-                                'bg-[#1bb1e3]' => $stage['tone'] === 'blue',
-                                'bg-[#22a15e]' => $stage['tone'] === 'green',
+                                'bg-[#0e8f8a]' => $stage['tone'] === 'blue',
+                                'bg-[#178a4c]' => $stage['tone'] === 'green',
                                 'bg-[#1a4e5c] dark:bg-[#31bae4]' => ! in_array($stage['tone'], ['blue', 'green'], true),
                             ])></span>
                             <div class="min-w-0 flex-1">
@@ -552,8 +552,8 @@
                                 <div class="mt-2 h-1 overflow-hidden rounded-full bg-[#eaeceb] dark:bg-white/10">
                                     <div @class([
                                         'h-full w-full rounded-full opacity-75',
-                                        'bg-[#1bb1e3]' => $stage['tone'] === 'blue',
-                                        'bg-[#22a15e]' => $stage['tone'] === 'green',
+                                        'bg-[#0e8f8a]' => $stage['tone'] === 'blue',
+                                        'bg-[#178a4c]' => $stage['tone'] === 'green',
                                         'bg-[#1a4e5c] dark:bg-[#31bae4]' => ! in_array($stage['tone'], ['blue', 'green'], true),
                                     ])></div>
                                 </div>
@@ -574,12 +574,12 @@
 
                 @if ($alerts->isEmpty())
                     <div class="damian-empty damian-empty--compact">
-                        <span class="grid size-10 place-items-center rounded-xl bg-[#22a15e]/10 text-[#22a15e]">
+                        <span class="grid size-10 place-items-center rounded-xl bg-[#178a4c]/10 text-[#178a4c]">
                             <x-filament::icon icon="heroicon-o-check-circle" class="size-5" />
                         </span>
                         <div>
                             <p class="font-semibold">Todo marcha con normalidad</p>
-                            <p class="mt-1 text-sm text-[#65738a] dark:text-[#99a5b5]">No hay excepciones que revisar.</p>
+                            <p class="mt-1 text-sm text-[#6b7280] dark:text-[#99a5b5]">No hay excepciones que revisar.</p>
                         </div>
                     </div>
                 @else
@@ -609,13 +609,13 @@
                     @forelse ($printers as $printer)
                         <article class="damian-printer">
                         <div class="flex items-start justify-between gap-3">
-                            <span class="grid size-10 shrink-0 place-items-center rounded-xl bg-[#1bb1e3]/10 text-[#168fdd] dark:text-[#31bae4]">
+                            <span class="grid size-10 shrink-0 place-items-center rounded-xl bg-[#0e8f8a]/10 text-[#0e8f8a] dark:text-[#31bae4]">
                                 <x-filament::icon icon="heroicon-o-printer" class="size-5" />
                             </span>
                             <span @class([
                                 'rounded-lg px-2 py-1 text-[.68rem] font-semibold',
-                                'text-[#22a15e] bg-[#22a15e]/10' => $printer->status === 'available',
-                                'text-[#168fdd] bg-[#1bb1e3]/10 dark:text-[#31bae4]' => $printer->status === 'in_use',
+                                'text-[#178a4c] bg-[#178a4c]/10' => $printer->status === 'available',
+                                'text-[#0e8f8a] bg-[#0e8f8a]/10 dark:text-[#31bae4]' => $printer->status === 'in_use',
                                 'text-amber-600 bg-amber-500/10 dark:text-amber-400' => $printer->status === 'maintenance',
                                 'text-red-600 bg-red-500/10 dark:text-red-400' => $printer->status === 'out_of_service',
                             ])>
@@ -629,14 +629,14 @@
                             </span>
                         </div>
                         <p class="mt-4 font-semibold">{{ $printer->name }}</p>
-                        <p class="mt-1 flex items-center gap-1.5 text-xs text-[#65738a] dark:text-[#99a5b5]">
+                        <p class="mt-1 flex items-center gap-1.5 text-xs text-[#6b7280] dark:text-[#99a5b5]">
                             <x-filament::icon icon="heroicon-o-map-pin" class="size-3.5" />
                             {{ $printer->location }}
                         </p>
                         </article>
                     @empty
                         <div class="damian-empty md:col-span-2 2xl:col-span-3">
-                            <x-filament::icon icon="heroicon-o-printer" class="size-8 text-[#1bb1e3]" />
+                            <x-filament::icon icon="heroicon-o-printer" class="size-8 text-[#0e8f8a]" />
                             <p class="font-semibold">No hay impresoras registradas.</p>
                         </div>
                     @endforelse
