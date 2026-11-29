@@ -19,11 +19,11 @@ use Illuminate\Database\Eloquent\Model;
 class ProveedorServicioTecnicoResource extends Resource
 {
     protected static ?string $model = ProveedorServicioTecnico::class;
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedBuildingStorefront;
+    protected static string|BackedEnum|null $navigationIcon = null;
     protected static ?string $navigationLabel = 'Proveedores';
     protected static ?string $modelLabel = 'proveedor técnico';
     protected static ?string $pluralModelLabel = 'Proveedores de Servicio Técnico';
-    protected static string|\UnitEnum|null $navigationGroup = 'SERVICIO TÉCNICO';
+    protected static string|\UnitEnum|null $navigationGroup = 'Servicio técnico';
     protected static ?int $navigationSort = 2;
     protected static ?string $slug = 'servicio-tecnico/proveedores';
     protected static ?string $recordTitleAttribute = 'razon_social';

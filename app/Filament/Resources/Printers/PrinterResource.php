@@ -19,7 +19,7 @@ class PrinterResource extends Resource
 {
     protected static ?string $model = Printer::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedPrinter;
+    protected static string|BackedEnum|null $navigationIcon = null;
 
     protected static ?string $navigationLabel = 'Impresoras';
 

@@ -20,7 +20,7 @@ class DamiOrderResource extends Resource
 {
     protected static ?string $model = DamiOrder::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedClipboardDocumentList;
+    protected static string|BackedEnum|null $navigationIcon = null;
 
     protected static ?string $navigationLabel = 'Pedidos';
 

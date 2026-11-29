@@ -24,16 +24,16 @@
         <section class="damian-order-hero">
             <div class="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
                 <div>
-                    <span class="text-sm font-semibold text-[#1bb1e3]">{{ TablaOrdenesServicioTecnico::etiquetaEstado($orden->estado) }}</span>
-                    <h2 class="mt-2 text-2xl font-bold tracking-[-.035em] text-[#152036] dark:text-[#f3f3f3]">
+                    <span class="text-sm font-semibold text-[#0e8f8a]">{{ TablaOrdenesServicioTecnico::etiquetaEstado($orden->estado) }}</span>
+                    <h2 class="mt-2 text-2xl font-bold tracking-[-.035em] text-[#111827] dark:text-[#f3f3f3]">
                         {{ TablaOrdenesServicioTecnico::etiquetaEquipo($orden->tipo_equipo) }}
                         @if ($marcaEquipo || $orden->modelo) · {{ trim("{$marcaEquipo} {$orden->modelo}") }} @endif
                     </h2>
-                    <p class="mt-2 max-w-3xl text-sm leading-6 text-[#65738a] dark:text-[#a5aebd]">{{ $orden->falla_reportada }}</p>
+                    <p class="mt-2 max-w-3xl text-sm leading-6 text-[#6b7280] dark:text-[#a5aebd]">{{ $orden->falla_reportada }}</p>
                 </div>
                 <div class="w-full max-w-sm">
-                    <div class="flex items-center justify-between text-sm"><span class="font-semibold text-[#152036] dark:text-[#f3f3f3]">Avance de la orden</span><strong class="text-[#22a15e]">{{ $orden->avance }}%</strong></div>
-                    <div class="mt-2 h-2.5 overflow-hidden rounded-full bg-[#eaeceb] dark:bg-[#152036]"><div class="h-full rounded-full bg-gradient-to-r from-[#1bb1e3] to-[#22a15e]" style="width: {{ $orden->avance }}%"></div></div>
+                    <div class="flex items-center justify-between text-sm"><span class="font-semibold text-[#111827] dark:text-[#f3f3f3]">Avance de la orden</span><strong class="text-[#178a4c]">{{ $orden->avance }}%</strong></div>
+                    <div class="mt-2 h-2.5 overflow-hidden rounded-full bg-[#eaeceb] dark:bg-[#111827]"><div class="h-full rounded-full bg-gradient-to-r from-[#0e8f8a] to-[#178a4c]" style="width: {{ $orden->avance }}%"></div></div>
                 </div>
             </div>
         </section>
@@ -45,14 +45,14 @@
             </div>
             <div class="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
                 @foreach ($etapas as $etapa)
-                    <article class="flex min-h-48 flex-col rounded-2xl border p-5 {{ $etapa['completa'] ? 'border-[#22a15e]/30 bg-[#22a15e]/5 dark:bg-[#22a15e]/10' : 'border-[#1bb1e3]/15 bg-white dark:border-white/10 dark:bg-[#182b49]' }}">
-                        <div class="flex items-center justify-between"><span class="text-xs font-bold tracking-[.12em] text-[#1bb1e3]">{{ $etapa['numero'] }}</span><span class="flex h-10 w-10 items-center justify-center rounded-xl {{ $etapa['completa'] ? 'bg-[#22a15e]/15 text-[#22a15e]' : 'bg-[#1bb1e3]/10 text-[#1bb1e3]' }}"><x-filament::icon :icon="$etapa['completa'] ? 'heroicon-o-check' : $etapa['icono']" class="h-5 w-5" /></span></div>
-                        <h4 class="mt-4 text-base font-bold text-[#152036] dark:text-[#f3f3f3]">{{ $etapa['nombre'] }}</h4>
-                        <p class="mt-2 flex-1 text-sm leading-5 text-[#65738a] dark:text-[#a5aebd]">{{ $etapa['descripcion'] }}</p>
-                        <div class="mt-4 border-t border-[#1bb1e3]/10 pt-3 text-xs font-semibold text-[#65738a] dark:border-white/10 dark:text-[#99a5b5]">{{ $etapa['resumen'] }}</div>
-                        @if (isset($carpetas[$etapa['clave']]))<a href="https://drive.google.com/drive/folders/{{ $carpetas[$etapa['clave']] }}" target="_blank" rel="noopener" class="mt-3 text-xs font-bold text-[#1bb1e3]">Ver carpeta</a>@endif
+                    <article class="flex min-h-48 flex-col rounded-2xl border p-5 {{ $etapa['completa'] ? 'border-[#178a4c]/30 bg-[#178a4c]/5 dark:bg-[#178a4c]/10' : 'border-[#0e8f8a]/15 bg-white dark:border-white/10 dark:bg-[#182b49]' }}">
+                        <div class="flex items-center justify-between"><span class="text-xs font-bold tracking-[.12em] text-[#0e8f8a]">{{ $etapa['numero'] }}</span><span class="flex h-10 w-10 items-center justify-center rounded-xl {{ $etapa['completa'] ? 'bg-[#178a4c]/15 text-[#178a4c]' : 'bg-[#0e8f8a]/10 text-[#0e8f8a]' }}"><x-filament::icon :icon="$etapa['completa'] ? 'heroicon-o-check' : $etapa['icono']" class="h-5 w-5" /></span></div>
+                        <h4 class="mt-4 text-base font-bold text-[#111827] dark:text-[#f3f3f3]">{{ $etapa['nombre'] }}</h4>
+                        <p class="mt-2 flex-1 text-sm leading-5 text-[#6b7280] dark:text-[#a5aebd]">{{ $etapa['descripcion'] }}</p>
+                        <div class="mt-4 border-t border-[#0e8f8a]/10 pt-3 text-xs font-semibold text-[#6b7280] dark:border-white/10 dark:text-[#99a5b5]">{{ $etapa['resumen'] }}</div>
+                        @if (isset($carpetas[$etapa['clave']]))<a href="https://drive.google.com/drive/folders/{{ $carpetas[$etapa['clave']] }}" target="_blank" rel="noopener" class="mt-3 text-xs font-bold text-[#0e8f8a]">Ver carpeta</a>@endif
                         @if ($etapa['clave'] === 'diagnostico' && $orden->cotizacion_drive_url)
-                            <a href="{{ $orden->cotizacion_drive_url }}" target="_blank" rel="noopener" class="mt-2 text-xs font-bold text-[#22a15e]">Ver cotización archivada</a>
+                            <a href="{{ $orden->cotizacion_drive_url }}" target="_blank" rel="noopener" class="mt-2 text-xs font-bold text-[#178a4c]">Ver cotización archivada</a>
                         @endif
                     </article>
                 @endforeach
@@ -72,7 +72,7 @@
                     <div><dt>Proveedor relacionado</dt><dd>{{ $orden->proveedorServicioTecnico?->razon_social ?: 'No asignado' }}</dd></div>
                     <div>
                         <dt>Facturación</dt>
-                        <dd class="{{ $orden->requiere_factura ? 'text-[#22a15e]' : '' }}">
+                        <dd class="{{ $orden->requiere_factura ? 'text-[#178a4c]' : '' }}">
                             {{ $orden->requiere_factura ? 'Desea factura' : 'No requiere factura' }}
                         </dd>
                     </div>

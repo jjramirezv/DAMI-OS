@@ -20,7 +20,7 @@ class SolicitudInvestigaResource extends Resource
 {
     protected static ?string $model = SolicitudInvestiga::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedLightBulb;
+    protected static string|BackedEnum|null $navigationIcon = null;
 
     protected static ?string $navigationLabel = 'Ideas y solicitudes';
 
@@ -30,7 +30,7 @@ class SolicitudInvestigaResource extends Resource
 
     protected static ?string $slug = 'investiga-lab/solicitudes';
 
-    protected static string|\UnitEnum|null $navigationGroup = 'INVESTIGALAB';
+    protected static string|\UnitEnum|null $navigationGroup = 'InvestigaLab';
 
     protected static ?int $navigationSort = 1;
 

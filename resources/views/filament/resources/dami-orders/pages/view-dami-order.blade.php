@@ -6,9 +6,9 @@
             'productoProveedorDami3d.marca',
         ]);
         $status = match ($order->status) {
-            'pending' => ['label' => 'Pendiente', 'class' => 'bg-[#1bb1e3]/10 text-[#168fdd] dark:text-[#31bae4]'],
+            'pending' => ['label' => 'Pendiente', 'class' => 'bg-[#0e8f8a]/10 text-[#0e8f8a] dark:text-[#31bae4]'],
             'in_progress' => ['label' => 'En proceso', 'class' => 'bg-amber-500/10 text-amber-600 dark:text-amber-400'],
-            'completed' => ['label' => 'Completado', 'class' => 'bg-[#22a15e]/10 text-[#22a15e]'],
+            'completed' => ['label' => 'Completado', 'class' => 'bg-[#178a4c]/10 text-[#178a4c]'],
             default => ['label' => $order->status, 'class' => 'bg-gray-500/10 text-gray-600'],
         };
         $money = fn ($value) => 'S/ '.number_format((float) $value, 2);
@@ -19,11 +19,11 @@
             <div class="min-w-0">
                 <div class="flex flex-wrap items-center gap-3">
                     <span class="rounded-lg px-2.5 py-1 text-xs font-semibold {{ $status['class'] }}">{{ $status['label'] }}</span>
-                    <span class="text-xs text-[#65738a] dark:text-[#99a5b5]">Actualizado {{ $order->updated_at->diffForHumans() }}</span>
+                    <span class="text-xs text-[#6b7280] dark:text-[#99a5b5]">Actualizado {{ $order->updated_at->diffForHumans() }}</span>
                 </div>
-                <h2 class="mt-4 text-2xl font-bold tracking-[-.04em] text-[#152036] dark:text-[#f3f3f3]">{{ $order->order_number }}</h2>
+                <h2 class="mt-4 text-2xl font-bold tracking-[-.04em] text-[#111827] dark:text-[#f3f3f3]">{{ $order->order_number }}</h2>
                 <p class="mt-2 text-sm font-semibold text-[#334155] dark:text-[#dbe4ee]">{{ $order->client_name }}</p>
-                <p class="mt-2 max-w-3xl text-sm leading-6 text-[#65738a] dark:text-[#99a5b5]">{{ $order->description }}</p>
+                <p class="mt-2 max-w-3xl text-sm leading-6 text-[#6b7280] dark:text-[#99a5b5]">{{ $order->description }}</p>
             </div>
 
             <div class="grid gap-3 sm:grid-cols-3">
@@ -45,7 +45,7 @@
         <div class="grid gap-5 xl:grid-cols-2">
             <section class="damian-order-section">
                 <div class="damian-order-section__heading">
-                    <span class="damian-order-section__icon bg-[#1bb1e3]/10 text-[#168fdd] dark:text-[#31bae4]">
+                    <span class="damian-order-section__icon bg-[#0e8f8a]/10 text-[#0e8f8a] dark:text-[#31bae4]">
                         <x-filament::icon icon="heroicon-o-user" class="size-5" />
                     </span>
                     <div>
@@ -61,11 +61,11 @@
 
                         <dd>
                             @if ($order->requires_invoice)
-                                <span class="font-semibold text-[#22a15e]">
+                                <span class="font-semibold text-[#178a4c]">
                                     Requiere factura
                                 </span>
                             @else
-                                <span class="text-[#65738a] dark:text-[#99a5b5]">
+                                <span class="text-[#6b7280] dark:text-[#99a5b5]">
                                     No requiere factura
                                 </span>
                             @endif
@@ -78,7 +78,7 @@
 
             <section class="damian-order-section">
                 <div class="damian-order-section__heading">
-                    <span class="damian-order-section__icon bg-[#22a15e]/10 text-[#22a15e]">
+                    <span class="damian-order-section__icon bg-[#178a4c]/10 text-[#178a4c]">
                         <x-filament::icon icon="heroicon-o-calendar-days" class="size-5" />
                     </span>
                     <div>
@@ -100,7 +100,7 @@
                             {{ number_format((int) $order->print_minutes) }} min
 
                             @if ($order->print_minutes >= 60)
-                                <span class="text-[#65738a] dark:text-[#99a5b5]">
+                                <span class="text-[#6b7280] dark:text-[#99a5b5]">
                                     ({{ intdiv((int) $order->print_minutes, 60) }} h
                                     {{ (int) $order->print_minutes % 60 }} min)
                                 </span>
@@ -130,7 +130,7 @@
                         <dd>
                             {{ $order->productoProveedorDami3d?->nombre ?: 'No seleccionado' }}
                             @if ($order->productoProveedorDami3d)
-                                <span class="block text-xs font-normal text-[#65738a] dark:text-[#99a5b5]">
+                                <span class="block text-xs font-normal text-[#6b7280] dark:text-[#99a5b5]">
                                     {{ $order->productoProveedorDami3d->categoria?->nombre ?: 'Sin categoría' }}
                                     @if ($order->productoProveedorDami3d->marca) · {{ $order->productoProveedorDami3d->marca->nombre }} @endif
                                 </span>
@@ -145,7 +145,7 @@
 
             <section class="damian-order-section">
                 <div class="damian-order-section__heading">
-                    <span class="damian-order-section__icon bg-[#3caa83]/10 text-[#22a15e]">
+                    <span class="damian-order-section__icon bg-[#3caa83]/10 text-[#178a4c]">
                         <x-filament::icon icon="heroicon-o-banknotes" class="size-5" />
                     </span>
                     <div>
@@ -168,7 +168,7 @@
 
         <section class="damian-order-section">
             <div class="damian-order-section__heading">
-                <span class="damian-order-section__icon bg-[#1bb1e3]/10 text-[#168fdd] dark:text-[#31bae4]">
+                <span class="damian-order-section__icon bg-[#0e8f8a]/10 text-[#0e8f8a] dark:text-[#31bae4]">
                     <x-filament::icon icon="heroicon-o-paper-clip" class="size-5" />
                 </span>
                 <div>
